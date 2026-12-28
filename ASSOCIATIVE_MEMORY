@@ -1,0 +1,18 @@
+import numpy as np
+pattern = np.array([1, -1, 1, -1, 1, -1, 1, -1, 1])
+W = np.outer(pattern, pattern)
+np.fill_diagonal(W, 0)
+noisy = pattern.copy()
+noisy[0] = -1
+noisy[4] = -1
+output = noisy.copy()
+for _ in range(10):
+    for i in range(len(output)):
+        net = np.dot(W[i], output)
+        if net >= 0:
+            output[i] = 1
+        else:
+            output[i] = -1
+print("Original Pattern:", pattern)
+print("Noisy Pattern:", noisy)
+print("Recalled Pattern:", output)
