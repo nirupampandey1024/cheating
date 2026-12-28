@@ -3,7 +3,9 @@ def mp_neurons(input,weight,threshold):
   net_input=np.dot(input,weight)
   return 1 if net_input>=threshold else 0
 X=[[0,0],[0,1],[1,0],[1,1]]
+
 print("AND  : ",[mp_neurons(x,[1,1],2) for x in X])
 print("OR   : ",[mp_neurons(x,[1,1],1) for x in X])
 print("NAND : ",[mp_neurons(x,[-1,-1],-1) for x in X])
 print("NOR  : ",[mp_neurons(x,[-1,-1],0) for x in X])
+print("NOT  : ",[mp_neurons(x,[-1],0) for x in [0,1])
