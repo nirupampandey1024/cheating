@@ -1,0 +1,13 @@
+import numpy as np
+X = np.array([0.52, 0.12])
+W = np.array([[0.27, 0.81],
+              [0.42, 0.70],
+              [0.43, 0.21]])
+lr = 0.1
+d = np.linalg.norm(X - W, axis=1)
+win = np.argmin(d)
+for i, dist in enumerate(d, 1):
+    print(f"Distance to W{i} = {dist:.4f}")
+print(f"Winner: neuron W{win+1}")
+W[win] += lr*(X - W[win])
+print("Updated weights:\n", np.round(W, 4))
